@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "Space Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: rgba(0, 229, 195, 0.2);
+    color: #00E5C3;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0C14;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1E2D45;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Passport card — the signature element */
+  .passport-card {
+    position: relative;
+    background: linear-gradient(135deg, #111827 0%, #0f1a2e 100%);
+    border: 1px solid #00E5C3;
+    border-radius: 16px;
+    padding: 28px;
+    animation: passportGlow 3s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  /* Scanline texture — subtle security document feel */
+  .passport-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 229, 195, 0.015) 2px,
+      rgba(0, 229, 195, 0.015) 4px
+    );
+    pointer-events: none;
+    border-radius: 16px;
+  }
+
+  /* Glow orb in top-right of passport */
+  .passport-card::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(0,229,195,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Claim cards */
+  .claim-card {
+    background: #111827;
+    border: 1px solid #1E2D45;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .claim-card:hover:not(.claim-card--locked) {
+    border-color: #00E5C3;
+    background: rgba(0, 229, 195, 0.04);
+  }
+
+  .claim-card--selected {
+    border-color: #00E5C3;
+    background: rgba(0, 229, 195, 0.06);
+    box-shadow: 0 0 0 1px #00E5C3;
+  }
+
+  .claim-card--locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    background: #00E5C3;
+    color: #0A0C14;
+    font-family: var(--font-display);
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 12px 28px;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #00ffd6;
+    box-shadow: 0 0 20px rgba(0,229,195,0.3);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    background: transparent;
+    color: #00E5C3;
+    font-family: var(--font-display);
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 12px 28px;
+    border: 1px solid #00E5C3;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(0,229,195,0.08);
+  }
+
+  /* Verified badge */
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 229, 195, 0.1);
+    color: #00E5C3;
+    border: 1px solid rgba(0, 229, 195, 0.3);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Monospace ID display */
+  .proof-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #6B7A99;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #1E2D45;
+    border-radius: 6px;
+    padding: 8px 12px;
+    letter-spacing: 0.05em;
+    word-break: break-all;
+  }
+
+  /* Stat row */
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #1E2D45;
+  }
+
+  .stat-row:last-child {
+    border-bottom: none;
+  }
+}
+
+@layer utilities {
+  .text-gradient-luma {
+    background: linear-gradient(135deg, #00E5C3 0%, #7B61FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-luma {
+    box-shadow: 0 0 20px rgba(0, 229, 195, 0.2);
+  }
+}

@@ -1,0 +1,24 @@
+# LumaID — Example Prover Inputs
+# Run: nargo prove
+# These values simulate a wallet that qualifies for the "25+ transactions" claim.
+
+# ── Private inputs ────────────────────────────────────────────────────────────
+# wallet_key: Stellar pubkey encoded as a Field (replace with real value from SDK)
+wallet_key = "0x1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b"
+
+# Actual on-chain stats for this wallet (fetched from Horizon API)
+tx_count          = 42    # 42 transactions
+wallet_age_months = 7     # 7 months old
+min_balance_xlm   = 80    # lowest balance was 80 XLM
+
+# Random nonce (generate fresh per proof in production)
+nonce = "0x9f8e7d6c5b4a3928172615041302112031415161718192021222324252627282"
+
+# ── Public inputs ─────────────────────────────────────────────────────────────
+# commitment = pedersen_hash([wallet_key, nonce])
+# (compute this with the JS SDK and paste here for testing)
+commitment = "0x0000000000000000000000000000000000000000000000000000000000000000"
+
+# Claim: CLAIM_TX_COUNT = 1, threshold = 25
+claim_type      = 1
+claim_threshold = 25
